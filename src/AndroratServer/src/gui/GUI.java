@@ -569,12 +569,16 @@ public class GUI extends javax.swing.JFrame {
 
     	BufferedImage image = null;
         try {
-            image = ImageIO.read(
-                this.getClass().getResource("/gui/res/androrat_logo_32pix.png"));
+            java.net.URL imgURL = this.getClass().getResource("/gui/res/androrat_logo_32pix.png");
+            if (imgURL != null) {
+                image = ImageIO.read(imgURL);
+            }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Warning: Could not load application icon: " + e.getMessage());
         }
-        this.setIconImage(image);
+        if (image != null) {
+            this.setIconImage(image);
+        }
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         buttonExit = new javax.swing.JMenuItem();

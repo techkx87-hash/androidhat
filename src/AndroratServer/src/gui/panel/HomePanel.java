@@ -22,7 +22,6 @@ import Packet.AdvancedInformationPacket;
 import javax.swing.JList;
 import javax.swing.JCheckBox;
 
-import sun.security.krb5.internal.crypto.CksumType;
 import javax.swing.JScrollPane;
 import java.awt.Component;
 import javax.swing.Box;

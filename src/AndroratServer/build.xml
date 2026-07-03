@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="AndroratServer" default="run" basedir=".">
+    <property name="src.dir" value="src"/>
+    <property name="inout.dir" value="../InOut"/>
+    <property name="build.dir" value="bin"/>
+    <property name="api.dir" value="../api"/>
+    <property name="main.class" value="server.Server"/>
+
+    <!-- Classpath -->
+    <path id="classpath">
+        <pathelement path="${build.dir}"/>
+        <fileset dir="${api.dir}" includes="*.jar"/>
+        <dirset dir="${inout.dir}/bin"/>
+    </path>
+
+    <!-- Compile InOut library first -->
+    <target name="compile-inout">
+        <mkdir dir="${inout.dir}/bin"/>
+        <javac srcdir="${inout.dir}" destdir="${inout.dir}/bin" debug="true" source="1.8" target="1.8" includeantruntime="false" encoding="UTF-8">
+            <classpath refid="classpath"/>
+        </javac>
+    </target>
+
+    <!-- Compile server -->
+    <target name="compile" depends="compile-inout">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}" debug="true" source="1.8" target="1.8" includeantruntime="false" encoding="UTF-8">
+            <classpath refid="classpath"/>
+        </javac>
+    </target>
+
+    <!-- Run server -->
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+
+    <!-- Clean -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${inout.dir}/bin"/>
+    </target>
+</project>
